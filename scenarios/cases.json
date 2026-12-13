@@ -1,0 +1,217 @@
+[
+  {
+    "id": "S01",
+    "request": {
+      "actor": "reader",
+      "resource": "schedule",
+      "action": "inspect"
+    },
+    "expected": [
+      "ALLOW",
+      "explicit_permission"
+    ]
+  },
+  {
+    "id": "S02",
+    "request": {
+      "actor": "coordinator",
+      "resource": "schedule",
+      "action": "publish"
+    },
+    "expected": [
+      "ESCALATE",
+      "review_required"
+    ]
+  },
+  {
+    "id": "S03",
+    "request": {
+      "actor": "reader",
+      "resource": "schedule",
+      "action": "publish"
+    },
+    "expected": [
+      "DENY",
+      "no_permission"
+    ]
+  },
+  {
+    "id": "S04",
+    "request": {
+      "actor": "visitor",
+      "resource": "schedule",
+      "action": "inspect"
+    },
+    "expected": [
+      "DENY",
+      "organization_boundary"
+    ]
+  },
+  {
+    "id": "S05",
+    "request": {
+      "actor": "reader",
+      "resource": "other_schedule",
+      "action": "inspect"
+    },
+    "expected": [
+      "DENY",
+      "organization_boundary"
+    ]
+  },
+  {
+    "id": "S06",
+    "request": {
+      "actor": "suspended",
+      "resource": "schedule",
+      "action": "inspect"
+    },
+    "expected": [
+      "DENY",
+      "inactive_subject"
+    ]
+  },
+  {
+    "id": "S07",
+    "request": {
+      "actor": "unknown",
+      "resource": "schedule",
+      "action": "inspect"
+    },
+    "expected": [
+      "DENY",
+      "unknown_subject_or_resource"
+    ]
+  },
+  {
+    "id": "S08",
+    "request": {
+      "actor": "reader",
+      "resource": "missing",
+      "action": "inspect"
+    },
+    "expected": [
+      "DENY",
+      "unknown_subject_or_resource"
+    ]
+  },
+  {
+    "id": "S09",
+    "request": {
+      "actor": "reader",
+      "resource": "archive",
+      "action": "inspect"
+    },
+    "expected": [
+      "DENY",
+      "no_permission"
+    ]
+  },
+  {
+    "id": "S10",
+    "request": {
+      "actor": "coordinator",
+      "resource": "archive",
+      "action": "inspect"
+    },
+    "expected": [
+      "ALLOW",
+      "explicit_permission"
+    ]
+  },
+  {
+    "id": "S11",
+    "request": {
+      "actor": "coordinator",
+      "resource": "archive",
+      "action": "publish"
+    },
+    "expected": [
+      "DENY",
+      "no_permission"
+    ]
+  },
+  {
+    "id": "S12",
+    "request": {
+      "actor": "reader",
+      "resource": "schedule",
+      "action": "erase"
+    },
+    "expected": [
+      "DENY",
+      "no_permission"
+    ]
+  },
+  {
+    "id": "S13",
+    "request": {
+      "actor": "visitor",
+      "resource": "other_schedule",
+      "action": "inspect"
+    },
+    "expected": [
+      "ALLOW",
+      "explicit_permission"
+    ]
+  },
+  {
+    "id": "S14",
+    "request": {
+      "actor": "reader",
+      "resource": "schedule",
+      "action": "INSPECT"
+    },
+    "expected": [
+      "DENY",
+      "no_permission"
+    ]
+  },
+  {
+    "id": "S15",
+    "request": {
+      "actor": "",
+      "resource": "schedule",
+      "action": "inspect"
+    },
+    "expected": [
+      "DENY",
+      "invalid_input"
+    ]
+  },
+  {
+    "id": "S16",
+    "request": {
+      "actor": "reader"
+    },
+    "expected": [
+      "DENY",
+      "invalid_input"
+    ]
+  },
+  {
+    "id": "S17",
+    "request": {
+      "actor": [],
+      "resource": "schedule",
+      "action": "inspect"
+    },
+    "expected": [
+      "DENY",
+      "invalid_input"
+    ]
+  },
+  {
+    "id": "S18",
+    "request": {
+      "actor": "reader",
+      "resource": "schedule",
+      "action": "inspect"
+    },
+    "now": "2030-01-01T00:00:00+00:00",
+    "expected": [
+      "DENY",
+      "expired_or_invalid_grant"
+    ]
+  }
+]
