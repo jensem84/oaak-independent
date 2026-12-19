@@ -63,7 +63,6 @@ jobs:
           OAAK_WORKFLOW_SHA: ${{ github.workflow_sha }}
           OAAK_BRANCH: ${{ github.ref_name }}
           OAAK_EVENT_NAME: ${{ github.event_name }}
-          OAAK_WORKFLOW_RUN_STARTED_AT: ${{ needs.test.outputs.run_started_at }}
           OAAK_ATTESTATION_REFERENCE: ${{ steps.attest-evidence.outputs.attestation-url }}
         run: python -m oaak.manifest
       - name: Attest evidence manifest
